@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REGISTRATION FORM</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body> 
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f8f0;
+            color: #2e8b57;
+            margin: 0;
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+            color: #006400;
+        }
+        form {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 100, 0, 0.1);
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="date"],
+        input[type="number"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #90ee90;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+        input[type="radio"],
+        input[type="checkbox"] {
+            margin-right: 10px;
+        }
+        .radio-group,
+        .checkbox-group {
+            margin-bottom: 15px;
+        }
+        .radio-group label,
+        .checkbox-group label {
+            display: inline;
+            font-weight: normal;
+            margin-right: 20px;
+        }
+        button {
+            background-color: #32cd32;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+        button:hover {
+            background-color: #228b22;
+            opacity: 0.9;
+            box-shadow: 0 6px 15px rgba(59, 130, 246, 0.5);
+        }
+        .section {
+            margin-bottom: 20px;
+            padding: 15px;
+            background-color: #f8fff8;
+            border-radius: 5px;
+        }
+        .section h2 {
+            color: #006400;
+            margin-top: 0;
+        }
+        .options {
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        /* Dropzone styles */
+        .dropzone {
+            border: 2px dashed #90ee90;
+            padding: 18px;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            background-color: #fbfffb;
+            color: #2e8b57;
+        }
+        .dropzone.dragover {
+            background-color: #f0fff0;
+            border-color: #32cd32;
+            box-shadow: 0 4px 12px rgba(34,139,34,0.08);
+        }
+        .dropzone p { margin: 0; }
+        .dropzone .preview img { max-width: 110px; max-height: 110px; margin-top: 10px; border-radius: 6px; }
+
+
+        @media screen and (max-width: 768px) {
+            .registration-form {
+                width: 90%;
+                padding: 20px;
+            }
+         .registration-form h1 {
+                font-size: 24px;
+            }   
+        }
+    </style>
+
+    <div class="container">
+        <h1>REGISTRATION FORM</h1>
+        <p class="subtitle">Fill in your details below</p>
+            <div class="form-group">
+                <label for="profile">Profile image</label>
+                <div id="dropzone" class="dropzone" tabindex="0">
+                    <p>Drag & drop a photo here, or <span class="browse">click to browse</span></p>
+                    <input type="file" id="profile" accept="image/*" style="display:none" required>
+                    <div id="preview" class="preview" aria-hidden="true"></div>
+                </div>
+            </div>
+        <div class="form-group"></div>
+            <label for="full name">Full Name:</label>
+            <input type="text" id="name" name="name" required>
+
+            <label for="email address">Email Address:</label>
+            <input type="email" id="email" name="email" required>
+
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password" required>
+
+            <label for="phone number">Phone number:</label>
+            <input type="phone number" id="phone number" name="phone number" required>
+
+            <label for="gender">Gender:</label>
+            <div class="radio-group">
+                <input type="radio" id="male" name="gender" value="male" required>
+                <label for="male">Male</label>
+                <input type="radio" id="female" name="gender" value="female" required>
+                <label for="female">Female</label>
+                <input type="radio" id="other" name="gender" value="other" required>
+                <label for="other">Other</label>
+        </div>
+        </div>
+
+            <div class="checkbox-group">
+                <input type="checkbox" id="terms" name="terms" required>
+                <label for="skills"></label>
+                <select id="skills" name="skills[]" multiple required>
+                    <option value="html">HTML</option>
+                    <option value="css">CSS</option>
+                    <option value="python">Python</option>
+                </select>
+            </div>
+
+            <select id="country" name="country" required>
+                <option value="">Select Country</option>
+                <option value="usa">Kenya</option>
+                <option value="canada">Tanzania</option>
+                <option value="uk">Uganda</option>
+                <option value="rwanda">Rwanda</option>
+                <option value="somalia">Somalia</option>
+            </select>
+
+            <textarea id="bio" name="bio" rows="5" placeholder="Write your message here..." required></textarea>
+
+            <button type="submit">Register</button>
+        </form>
+    </div>
+
+    <script>
+    (function(){
+        const dropzone = document.getElementById('dropzone');
+        const input = document.getElementById('profile');
+        const preview = document.getElementById('preview');
+
+        function showPreview(file){
+            preview.innerHTML = '';
+            const img = document.createElement('img');
+            img.src = URL.createObjectURL(file);
+            img.alt = file.name || 'Selected image';
+            img.onload = () => URL.revokeObjectURL(img.src);
+            preview.appendChild(img);
+        }
+
+        dropzone.addEventListener('click', () => input.click());
+        dropzone.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') input.click(); });
+
+        input.addEventListener('change', (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (file && file.type.startsWith('image/')) showPreview(file);
+        });
+
+        ['dragenter','dragover'].forEach(evt => dropzone.addEventListener(evt, (e) => { e.preventDefault(); e.stopPropagation(); dropzone.classList.add('dragover'); }));
+        ['dragleave','drop'].forEach(evt => dropzone.addEventListener(evt, (e) => { e.preventDefault(); e.stopPropagation(); dropzone.classList.remove('dragover'); }));
+
+        dropzone.addEventListener('drop', (e) => {
+            const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+            if (file && file.type.startsWith('image/')){
+                // Mirror dropped file into the hidden input so forms can submit it
+                const dt = new DataTransfer();
+                dt.items.add(file);
+                input.files = dt.files;
+                showPreview(file);
+            }
+        });
+    })();
+    </script>
+
+
+
+
+
+
+
+
+    
+</body>
+</html>
